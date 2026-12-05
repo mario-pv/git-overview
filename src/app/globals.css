@@ -1,0 +1,236 @@
+/* Fonts - must be at top */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap');
+
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Muted Deep Slate (Dark) & Cool Off-White (Light) Palette */
+@theme {
+  /* Background colors - Muted Deep Slate */
+  --color-bg-primary: #11161f; /* Soft deep slate canvas */
+  --color-bg-secondary: #171e29; /* Elevated slate surface */
+  --color-bg-tertiary: #202938; /* Interactive / tertiary surface */
+  --color-bg-canvas: #0e131b;
+
+  /* Border colors */
+  --color-border-default: #293344;
+  --color-border-muted: #222b3a;
+  --color-border-subtle: #364357;
+  --color-border-highlight: #47566e;
+
+  /* Text colors */
+  --color-text-primary: #e6ecf5;
+  --color-text-secondary: #9fb0c7;
+  --color-text-tertiary: #73849c;
+  --color-text-placeholder: #5b6b82;
+  --color-text-disabled: #3a4659;
+
+  /* Accent colors */
+  --color-accent-blue: #3291ff; /* Vercel Blue */
+  --color-accent: #2dd4bf; /* Teal */
+  --color-accent-purple: #8b5cf6; /* Linear Purple */
+  --color-accent-yellow: #f5a623;
+  --color-accent-orange: #f97316;
+  --color-accent-red: #e00;
+  --color-accent-pink: #ec4899;
+  --color-accent-deep: #0b3b35;
+
+  /* Button colors */
+  --color-btn-primary-bg: #e2e8f0;
+  --color-btn-primary-text: #0f172a;
+  --color-btn-primary-hover: #f1f5f9;
+  --color-btn-secondary-bg: #1e2634;
+  --color-btn-secondary-text: #e2e8f0;
+  --color-btn-secondary-hover: #273244;
+
+  /* Shadows & Glows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 40px -10px rgba(255, 255, 255, 0.15);
+  --shadow-glow-blue: 0 0 40px -10px rgba(50, 145, 255, 0.3);
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+
+  /* Font family */
+  --font-sans:
+    'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial,
+    sans-serif;
+  --font-mono: 'SF Mono', 'Roboto Mono', Menlo, monospace;
+}
+
+/* Light Theme Override - Cool Off-White */
+:root.light,
+html.light,
+[data-theme='light'] {
+  /* Background colors */
+  --color-bg-primary: #eef2f6;
+  --color-bg-secondary: #f8fafc;
+  --color-bg-tertiary: #e4eaf1;
+  --color-bg-canvas: #eef2f6;
+
+  /* Border colors */
+  --color-border-default: #d6dee8;
+  --color-border-muted: #e1e7ef;
+  --color-border-subtle: #c2cddb;
+  --color-border-highlight: #aebccf;
+
+  /* Text colors */
+  --color-text-primary: #1e293b;
+  --color-text-secondary: #475569;
+  --color-text-tertiary: #64748b;
+  --color-text-placeholder: #94a3b8;
+  --color-text-disabled: #cbd5e1;
+
+  /* Button colors */
+  --color-btn-primary-bg: #1e293b;
+  --color-btn-primary-text: #f8fafc;
+  --color-btn-primary-hover: #334155;
+  --color-btn-secondary-bg: #e7ecf2;
+  --color-btn-secondary-text: #1e293b;
+  --color-btn-secondary-hover: #dce3ec;
+
+  /* Adjusted accents for light background (bright teal needs a deeper tone on soft off-white) */
+  --color-accent: #0f9e89;
+  --color-accent-deep: #ccfbf1;
+
+  /* Shadows adjusted for light mode */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -1px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.1), 0 4px 6px -2px rgba(15, 23, 42, 0.05);
+  --shadow-glow: 0 0 40px -10px rgba(15, 23, 42, 0.1);
+  --shadow-glow-blue: 0 0 40px -10px rgba(50, 145, 255, 0.2);
+}
+
+/* Language filter & timeframe highlight */
+.lang-pill-active {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+:root.light .lang-pill-active,
+html.light .lang-pill-active,
+[data-theme='light'] .lang-pill-active {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+:root:not(.light) .lang-pill-active,
+html:not(.light) .lang-pill-active,
+[data-theme='dark'] .lang-pill-active {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+/* Base styles */
+html {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+:root.light {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-bg-primary);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(148, 163, 184, 0.06) 0%, transparent 45%),
+    linear-gradient(to bottom, transparent, rgba(14, 19, 27, 0.35));
+  transition:
+    background-color 0.2s ease,
+    background-image 0.2s ease;
+}
+
+:root.light body {
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(15, 23, 42, 0.025) 0%, transparent 45%),
+    linear-gradient(to bottom, transparent, rgba(226, 232, 240, 0.35));
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-subtle);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-tertiary);
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-accent-deep);
+  color: var(--color-text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-deep);
+  outline-offset: 2px;
+}
+
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+}
+
+@layer components {
+  .pill-ripple {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .pill-ripple::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: var(--ripple);
+    opacity: 0;
+    z-index: -1;
+    transform: translate(-50%, -50%) scale(0);
+    transition:
+      transform 0.36s ease-out,
+      opacity 0.1s;
+  }
+
+  @media (hover: hover) {
+    .pill-ripple:hover::after {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+}
+

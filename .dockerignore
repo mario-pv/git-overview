@@ -1,0 +1,16 @@
+Dockerfile
+.dockerignore
+node_modules
+npm-debug.log
+README.md
+.next
+.git
+.gitignore
+.env*
+!.env.example
+redis-data
+.idea
+coverage
+*.tsbuildinfo
+bridge
+
